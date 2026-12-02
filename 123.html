@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALTRU TRADING SYSTEM | منصة التداول المؤسسية المتكاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgDeep: '#070a0f',
+                        bgPanel: '#0d121a',
+                        bgElevated: '#131a26',
+                        bgHover: '#192231',
+                        borderMain: '#1e2738',
+                        bull: '#10b981',
+                        bullHover: '#059669',
+                        bear: '#ef4444',
+                        bearHover: '#dc2626',
+                        gold: '#f59e0b',
+                        goldHover: '#d97706',
+                        accent: '#3b82f6',
+                        textPrimary: '#f1f5f9',
+                        textSecondary: '#8492a6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #070a0f; }
+        ::-webkit-scrollbar-thumb { background: #1e2738; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2e3b54; }
+        body { background-color: #070a0f; color: #f1f5f9; overflow-x: hidden; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        input[type="range"] { -webkit-appearance: none; background: #1e2738; height: 6px; border-radius: 4px; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+            background: #f59e0b; cursor: pointer; border: 2px solid #070a0f;
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+        }
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+        .ticker-track { display: flex; width: max-content; animation: tickerScroll 35s linear infinite; }
+        .ticker-track:hover { animation-play-state: paused; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans text-sm selection:bg-gold/30 selection:text-gold">
+
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- 1. بوابة الدخول والتسجيل -->
+    <div id="auth-screen" class="fixed inset-0 z-50 bg-bgDeep flex items-center justify-center p-4 overflow-y-auto">
+        <div class="absolute inset-0 bg-[radial-gradient(#1e2738_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[250px] bg-gold/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="relative w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-bgPanel border border-borderMain rounded-2xl shadow-2xl overflow-hidden my-auto">
+            <div class="lg:col-span-5 bg-gradient-to-b from-bgElevated to-bgDeep p-6 sm:p-8 border-b lg:border-b-0 lg:border-l border-borderMain flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-amber-600 flex items-center justify-center shadow-lg shadow-gold/20">
+                            <svg class="w-6 h-6 text-bgDeep" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-mono font-black text-xl tracking-wider text-white">ALTRU</h1>
+                            <span class="text-[11px] font-mono font-bold tracking-widest text-gold">TRADING SYSTEM</span>
+                        </div>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white leading-snug mb-3">
+                        بوابة التداول المؤسسي وإدارة المحافظ الرقمية
+                    </h2>
+                    <p class="text-xs sm:text-sm text-textSecondary leading-relaxed mb-6">
+                        منصة متكاملة تعرض بيانات حية لأزواج العملات الرقمية عبر WebSocket وREST مع محاكاة محلية للأصول الأخرى وإدارة الأوامر والمحفظة.
+                    </p>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center gap-3 bg-bgPanel/70 p-3 rounded-xl border border-borderMain">
+                            <span class="w-8 h-8 rounded-lg bg-bull/15 text-bull flex items-center justify-center font-bold">⚡</span>
+                            <div>
+                                <div class="font-bold text-white">بث مباشر للشموع الرقمية</div>
+                                <div class="text-textSecondary text-[11px]">اتصال WebSocket لأزواج USDT المدعومة</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-bgPanel/70 p-3 rounded-xl border border-borderMain">
+                            <span class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center font-bold">🛡️</span>
+                            <div>
+                                <div class="font-bold text-white">حسابات إسلامية و VIP مخصصة</div>
+                                <div class="text-textSecondary text-[11px]">إدارة هامش وأوامر محلية في المتصفح</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-borderMain flex items-center justify-between text-[11px] text-textSecondary font-mono">
+                    <span>HYBRID LIVE + SIM</span>
+                    <span class="text-bull flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-bull animate-pulse"></span> النظام جاهز</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+                <div class="flex bg-bgDeep p-1 rounded-xl border border-borderMain mb-6">
+                    <button id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-bgElevated text-white shadow transition">
+                        تسجيل دخول المشتركين
+                    </button>
+                    <button id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-textSecondary hover:text-white transition">
+                        فتح حساب مشترك جديد
+                    </button>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-textSecondary mb-1.5">البريد الإلكتروني للمشترك</label>
+                        <input id="login-email" type="email" required placeholder="trader@altru-system.com" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <label class="text-textSecondary">كلمة المرور</label>
+                            <span class="text-gold text-[11px]">حفظ محلي في المتصفح</span>
+                        </div>
+                        <input id="login-password" type="password" required placeholder="••••••••" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2.5 px-3.5 text-sm text-white focus:outline-none focus:border-gold">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amber-500 hover:from-amber-500 hover:to-gold text-bgDeep font-extrabold text-sm shadow-lg shadow-gold/20 transition">
+                        دخول إلى منصة التداول
+                    </button>
+                </form>
+
+                <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-textSecondary mb-1">الاسم الكامل</label>
+                            <input id="reg-name" type="text" required placeholder="مثال: أحمد المنصور" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-textSecondary mb-1">البريد الإلكتروني</label>
+                            <input id="reg-email" type="email" required placeholder="name@domain.com" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-gold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-textSecondary mb-1">كلمة المرور</label>
+                            <input id="reg-password" type="password" required minlength="4" placeholder="أدخل كلمة مرور" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-gold">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-textSecondary mb-1">نوع حساب المشترك</label>
+                            <select id="reg-tier" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2 px-3 text-sm text-white focus:outline-none focus:border-gold">
+                                <option value="Pro VIP">حساب Pro VIP (سبريد منخفض)</option>
+                                <option value="Islamic Swap-Free">حساب إسلامي (بدون عمولات تبييت)</option>
+                                <option value="Standard">حساب قياسي (Standard)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-textSecondary mb-1">الرصيد الافتتاحي للحساب التجريبي (USDT)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="reg-deposit" value="10000" class="peer hidden">
+                                <div class="text-center py-2 rounded-xl border border-borderMain bg-bgDeep peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold font-mono font-bold text-xs">$10,000</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="reg-deposit" value="50000" checked class="peer hidden">
+                                <div class="text-center py-2 rounded-xl border border-borderMain bg-bgDeep peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold font-mono font-bold text-xs">$50,000</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="reg-deposit" value="100000" class="peer hidden">
+                                <div class="text-center py-2 rounded-xl border border-borderMain bg-bgDeep peer-checked:border-gold peer-checked:bg-gold/10 peer-checked:text-gold font-mono font-bold text-xs">$100,000</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-bull hover:bg-bullHover text-bgDeep font-extrabold text-sm shadow-lg shadow-bull/20 transition">
+                        إنشاء الحساب وبدء التداول فوراً
+                    </button>
+                </form>
+
+                <div class="relative my-5">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-borderMain"></div></div>
+                    <div class="relative flex justify-center text-xs"><span class="bg-bgPanel px-3 text-textSecondary">أو الدخول الفوري للمعاينة</span></div>
+                </div>
+
+                <button onclick="loginAsDemo()" class="w-full py-2.5 px-4 rounded-xl bg-bgElevated hover:bg-bgHover border border-borderMain text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                    <span class="w-2 h-2 rounded-full bg-bull"></span>
+                    <span>دخول سريع بحساب تجريبي جاهز ($50,000)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. واجهة منصة التداول الرئيسية -->
+    <div id="terminal-app" class="hidden flex-col min-h-screen">
+
+        <div class="bg-bgDeep border-b border-borderMain py-1 overflow-hidden text-[11px] font-mono">
+            <div id="ticker-tape" class="ticker-track gap-8 px-4"></div>
+        </div>
+
+        <header class="bg-bgPanel border-b border-borderMain px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-amber-600 flex items-center justify-center shadow-md shadow-gold/20">
+                    <svg class="w-5 h-5 text-bgDeep" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono font-black text-base text-white tracking-wider">ALTRU</span>
+                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">LIVE + SIM</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] text-textSecondary font-mono">
+                        <span class="flex items-center gap-1 text-bull"><span class="w-1.5 h-1.5 rounded-full bg-bull animate-pulse"></span> متصل</span>
+                        <span>• Stream: <b id="server-ping" class="text-white">SIM</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hidden xl:flex items-center gap-5 bg-bgDeep px-4 py-1.5 rounded-xl border border-borderMain font-mono tabular-nums">
+                <div>
+                    <div class="text-[10px] font-sans text-textSecondary">الرصيد (Balance)</div>
+                    <div id="top-balance" class="font-bold text-xs text-white">$50,000.00</div>
+                </div>
+                <div class="h-6 w-[1px] bg-borderMain"></div>
+                <div>
+                    <div class="text-[10px] font-sans text-textSecondary">الرصيد الفعلي (Equity)</div>
+                    <div id="top-equity" class="font-bold text-xs text-bull">$50,000.00</div>
+                </div>
+                <div class="h-6 w-[1px] bg-borderMain"></div>
+                <div>
+                    <div class="text-[10px] font-sans text-textSecondary">الهامش المستخدم</div>
+                    <div id="top-margin-used" class="font-semibold text-xs text-textPrimary">$0.00</div>
+                </div>
+                <div class="h-6 w-[1px] bg-borderMain"></div>
+                <div>
+                    <div class="text-[10px] font-sans text-textSecondary">الهامش المتاح</div>
+                    <div id="top-free-margin" class="font-semibold text-xs text-white">$50,000.00</div>
+                </div>
+                <div class="h-6 w-[1px] bg-borderMain"></div>
+                <div>
+                    <div class="text-[10px] font-sans text-textSecondary">مستوى الهامش</div>
+                    <div id="top-margin-level" class="font-bold text-xs text-gold">∞ %</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="account-mode-btn" onclick="toggleAccountMode()" class="px-2.5 py-1.5 rounded-lg bg-bgDeep border border-borderMain hover:border-gold text-xs font-bold flex items-center gap-1.5 transition">
+                    <span id="account-mode-dot" class="w-2 h-2 rounded-full bg-gold"></span>
+                    <span id="account-mode-label" class="text-gold">محفظة تجريبية</span>
+                </button>
+
+                <button onclick="openWalletModal('deposit')" class="px-3 py-1.5 rounded-lg bg-bull hover:bg-bullHover text-bgDeep font-extrabold text-xs transition shadow-sm">
+                    + إيداع
+                </button>
+
+                <button onclick="openProfileModal()" class="flex items-center gap-2 bg-bgElevated hover:bg-bgHover border border-borderMain px-2.5 py-1.5 rounded-lg transition">
+                    <div class="w-6 h-6 rounded-full bg-gold/20 text-gold flex items-center justify-center font-bold text-xs" id="header-user-avatar">م</div>
+                    <div class="text-right hidden sm:block">
+                        <div id="header-user-name" class="text-xs font-bold text-white leading-none">مشترك</div>
+                        <div id="header-user-id" class="text-[10px] font-mono text-gold mt-0.5">ALT-1000</div>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-1.5 p-1.5 max-w-[1920px] w-full mx-auto">
+
+            <!-- العمود الأيمن: قائمة الأسواق -->
+            <aside class="lg:col-span-3 xl:col-span-2 bg-bgPanel rounded-xl border border-borderMain flex flex-col overflow-hidden max-h-[360px] lg:max-h-[calc(100vh-105px)]">
+                <div class="p-2.5 border-b border-borderMain">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="font-bold text-white text-xs">الأسواق والأدوات المالية</h2>
+                        <span class="text-[10px] font-mono text-bull">LIVE/SIM</span>
+                    </div>
+                    <input id="market-search" type="text" placeholder="ابحث (BTC, GOLD, EUR...)" class="w-full bg-bgDeep border border-borderMain rounded-lg py-1.5 px-2.5 text-xs text-white placeholder-textSecondary focus:outline-none focus:border-gold">
+
+                    <div class="flex gap-1 mt-2 overflow-x-auto pb-1 text-[10px]">
+                        <button onclick="filterMarkets('ALL')" class="m-cat-btn px-2 py-1 rounded bg-gold text-bgDeep font-bold whitespace-nowrap" data-cat="ALL">الكل</button>
+                        <button onclick="filterMarkets('FAV')" class="m-cat-btn px-2 py-1 rounded bg-bgDeep text-textSecondary hover:text-white whitespace-nowrap" data-cat="FAV">★ المفضلة</button>
+                        <button onclick="filterMarkets('CRYPTO')" class="m-cat-btn px-2 py-1 rounded bg-bgDeep text-textSecondary hover:text-white whitespace-nowrap" data-cat="CRYPTO">عملات</button>
+                        <button onclick="filterMarkets('METALS')" class="m-cat-btn px-2 py-1 rounded bg-bgDeep text-textSecondary hover:text-white whitespace-nowrap" data-cat="METALS">ذهب ومعادن</button>
+                        <button onclick="filterMarkets('FOREX')" class="m-cat-btn px-2 py-1 rounded bg-bgDeep text-textSecondary hover:text-white whitespace-nowrap" data-cat="FOREX">فوركس/أسهم</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 px-2.5 py-1.5 text-[10px] text-textSecondary border-b border-borderMain bg-bgDeep/50">
+                    <span class="col-span-5">الأصل</span>
+                    <span class="col-span-4 text-left">السعر</span>
+                    <span class="col-span-3 text-left">24س</span>
+                </div>
+
+                <div id="watchlist-container" class="flex-1 overflow-y-auto divide-y divide-borderMain/50"></div>
+            </aside>
+
+            <!-- العمود الأوسط: معلومات الأصل + الشارت + اللوحة السفلية -->
+            <section class="lg:col-span-6 xl:col-span-7 flex flex-col gap-1.5">
+
+                <div class="bg-bgPanel rounded-xl border border-borderMain px-3 py-2 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <button id="fav-active-btn" onclick="toggleFavorite(state.activeSymbol)" class="text-base text-gold hover:scale-110 transition" title="إضافة للمفضلة">★</button>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="asset-symbol" class="font-mono font-extrabold text-sm sm:text-base text-white">BTC/USDT</span>
+                                <span id="asset-category-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-bgElevated text-textSecondary">عملات رقمية</span>
+                                <span id="asset-feed-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-bull/15 text-bull">LIVE WS</span>
+                            </div>
+                            <div id="asset-fullname" class="text-[11px] text-textSecondary">بيتكوين مقابل الدولار الرقمي</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono tabular-nums">
+                        <div>
+                            <div class="text-[10px] font-sans text-textSecondary">السعر الحالي</div>
+                            <div id="asset-live-price" class="font-extrabold text-sm sm:text-base text-bull">67,420.50</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-sans text-textSecondary">تغير 24س</div>
+                            <div id="asset-change" class="font-bold text-xs text-bull">+3.42%</div>
+                        </div>
+                        <div class="hidden sm:block">
+                            <div class="text-[10px] font-sans text-textSecondary">أعلى 24س</div>
+                            <div id="asset-high" class="text-xs text-white">68,150.00</div>
+                        </div>
+                        <div class="hidden sm:block">
+                            <div class="text-[10px] font-sans text-textSecondary">أدنى 24س</div>
+                            <div id="asset-low" class="text-xs text-white">65,110.00</div>
+                        </div>
+                        <div class="hidden md:block">
+                            <div class="text-[10px] font-sans text-textSecondary">السبريد</div>
+                            <div id="asset-spread" class="text-xs text-gold">0.01%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-bgPanel rounded-xl border border-borderMain flex flex-col overflow-hidden">
+                    <div class="px-3 py-2 border-b border-borderMain flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1 bg-bgDeep p-1 rounded-lg border border-borderMain">
+                            <button onclick="setTimeframe('1m')" class="tf-btn px-2 py-0.5 rounded text-[11px] font-mono text-textSecondary hover:text-white" data-tf="1m">1m</button>
+                            <button onclick="setTimeframe('5m')" class="tf-btn px-2 py-0.5 rounded text-[11px] font-mono text-textSecondary hover:text-white" data-tf="5m">5m</button>
+                            <button onclick="setTimeframe('15m')" class="tf-btn px-2 py-0.5 rounded text-[11px] font-mono bg-gold text-bgDeep font-bold" data-tf="15m">15m</button>
+                            <button onclick="setTimeframe('1H')" class="tf-btn px-2 py-0.5 rounded text-[11px] font-mono text-textSecondary hover:text-white" data-tf="1H">1H</button>
+                            <button onclick="setTimeframe('4H')" class="tf-btn px-2 py-0.5 rounded text-[11px] font-mono text-textSecondary hover:text-white" data-tf="4H">4H</button>
+                            <button onclick="setTimeframe('1D')" class="tf-btn px-2 py-0.5 rounded text-[11px] font-mono text-textSecondary hover:text-white" data-tf="1D">1D</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <button id="ind-ma10" onclick="toggleIndicator('ma10')" class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono">MA10</button>
+                            <button id="ind-ma25" onclick="toggleIndicator('ma25')" class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/40 font-mono">MA25</button>
+                            <button id="ind-bb" onclick="toggleIndicator('bb')" class="px-2 py-1 rounded bg-bgDeep text-textSecondary border border-borderMain font-mono">BB</button>
+                            <div class="h-4 w-[1px] bg-borderMain mx-0.5"></div>
+                            <button id="chart-type-candle" onclick="setChartType('candle')" class="px-2 py-1 rounded bg-bgElevated text-white border border-borderMain">شموع</button>
+                            <button id="chart-type-line" onclick="setChartType('line')" class="px-2 py-1 rounded bg-bgDeep text-textSecondary border border-borderMain">خطي</button>
+                        </div>
+                    </div>
+
+                    <div class="px-3 py-1 bg-bgDeep/70 border-b border-borderMain/60 flex flex-wrap gap-3 text-[11px] font-mono text-textSecondary tabular-nums">
+                        <span>فتح: <b id="ohlc-o" class="text-white">-</b></span>
+                        <span>أعلى: <b id="ohlc-h" class="text-bull">-</b></span>
+                        <span>أدنى: <b id="ohlc-l" class="text-bear">-</b></span>
+                        <span>إغلاق: <b id="ohlc-c" class="text-white">-</b></span>
+                        <span>الحجم: <b id="ohlc-v" class="text-gold">-</b></span>
+                    </div>
+
+                    <div id="chart-wrapper" class="relative w-full h-[300px] sm:h-[340px] bg-bgDeep cursor-crosshair">
+                        <canvas id="trading-canvas" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-bgPanel rounded-xl border border-borderMain flex-1 flex flex-col min-h-[240px]">
+                    <div class="px-3 pt-2 border-b border-borderMain flex items-center justify-between gap-2 overflow-x-auto">
+                        <div class="flex items-center gap-4">
+                            <button onclick="switchBottomTab('positions')" class="b-tab pb-2 text-xs font-bold border-b-2 border-gold text-white whitespace-nowrap" data-tab="positions">
+                                الصفقات المفتوحة (<span id="badge-pos">0</span>)
+                            </button>
+                            <button onclick="switchBottomTab('orders')" class="b-tab pb-2 text-xs font-semibold border-b-2 border-transparent text-textSecondary hover:text-white whitespace-nowrap" data-tab="orders">
+                                الأوامر المعلقة (<span id="badge-ord">0</span>)
+                            </button>
+                            <button onclick="switchBottomTab('history')" class="b-tab pb-2 text-xs font-semibold border-b-2 border-transparent text-textSecondary hover:text-white whitespace-nowrap" data-tab="history">
+                                سجل الصفقات (<span id="badge-hist">0</span>)
+                            </button>
+                            <button onclick="switchBottomTab('wallet')" class="b-tab pb-2 text-xs font-semibold border-b-2 border-transparent text-textSecondary hover:text-white whitespace-nowrap" data-tab="wallet">
+                                المحفظة والمعاملات
+                            </button>
+                            <button onclick="switchBottomTab('analytics')" class="b-tab pb-2 text-xs font-semibold border-b-2 border-transparent text-textSecondary hover:text-white whitespace-nowrap" data-tab="analytics">
+                                إحصائيات الأداء
+                            </button>
+                        </div>
+                    </div>
+                    <div id="bottom-tab-content" class="p-3 flex-1 overflow-x-auto text-xs"></div>
+                </div>
+            </section>
+
+            <!-- العمود الأيسر: لوحة تنفيذ الأوامر -->
+            <aside class="lg:col-span-3 bg-bgPanel rounded-xl border border-borderMain p-3 flex flex-col justify-between gap-3">
+                <form id="order-form" onsubmit="submitOrder(event)" class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-borderMain pb-2">
+                        <h2 class="font-bold text-white text-xs">تنفيذ أمر تداول</h2>
+                        <span id="order-symbol-label" class="font-mono text-xs text-gold font-bold">BTC/USDT</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 bg-bgDeep p-1 rounded-xl border border-borderMain">
+                        <button type="button" id="side-buy-btn" onclick="setOrderSide('BUY')" class="py-2 rounded-lg font-extrabold text-xs bg-bull text-bgDeep transition">
+                            شراء / صعود (BUY)
+                        </button>
+                        <button type="button" id="side-sell-btn" onclick="setOrderSide('SELL')" class="py-2 rounded-lg font-extrabold text-xs text-textSecondary hover:text-white transition">
+                            بيع / هبوط (SELL)
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                        <button type="button" id="type-market-btn" onclick="setOrderType('MARKET')" class="py-1.5 rounded-lg bg-bgElevated text-white border border-gold/50 font-bold">أمر سوق فوري</button>
+                        <button type="button" id="type-limit-btn" onclick="setOrderType('LIMIT')" class="py-1.5 rounded-lg bg-bgDeep text-textSecondary border border-borderMain">أمر معلق (Limit)</button>
+                    </div>
+
+                    <div id="limit-price-box" class="hidden">
+                        <label class="block text-[11px] text-textSecondary mb-1">سعر التنفيذ المطلوب</label>
+                        <input id="order-limit-price" type="number" step="any" placeholder="0.00" class="w-full bg-bgDeep border border-borderMain rounded-lg py-1.5 px-2.5 font-mono text-xs text-white focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[11px] mb-1">
+                            <label class="text-textSecondary">حجم العقد (Lots / Units)</label>
+                            <span id="order-notional" class="font-mono text-white">~$0.00</span>
+                        </div>
+                        <input id="order-volume" type="number" step="0.01" min="0.01" value="0.10" oninput="updateOrderSummary()" class="w-full bg-bgDeep border border-borderMain rounded-lg py-1.5 px-2.5 font-mono text-xs text-white focus:outline-none focus:border-gold">
+                        <div class="grid grid-cols-4 gap-1 mt-1.5 font-mono text-[10px]">
+                            <button type="button" onclick="setVolumePreset(0.05)" class="py-1 rounded bg-bgDeep hover:bg-bgHover border border-borderMain text-textSecondary">0.05</button>
+                            <button type="button" onclick="setVolumePreset(0.10)" class="py-1 rounded bg-bgDeep hover:bg-bgHover border border-borderMain text-textSecondary">0.10</button>
+                            <button type="button" onclick="setVolumePreset(0.50)" class="py-1 rounded bg-bgDeep hover:bg-bgHover border border-borderMain text-textSecondary">0.50</button>
+                            <button type="button" onclick="setVolumePreset(1.00)" class="py-1 rounded bg-bgDeep hover:bg-bgHover border border-borderMain text-textSecondary">1.00</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[11px] mb-1">
+                            <span class="text-textSecondary">الرافعة المالية (Leverage)</span>
+                            <span id="leverage-value" class="font-mono font-bold text-gold">20x</span>
+                        </div>
+                        <input id="order-leverage" type="range" min="1" max="100" step="1" value="20" oninput="updateOrderSummary()" class="w-full">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] text-textSecondary mb-1">وقف الخسارة (SL)</label>
+                            <input id="order-sl" type="number" step="any" placeholder="اختياري" class="w-full bg-bgDeep border border-borderMain rounded-lg py-1.5 px-2 font-mono text-xs text-white focus:outline-none focus:border-bear">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-textSecondary mb-1">جني الأرباح (TP)</label>
+                            <input id="order-tp" type="number" step="any" placeholder="اختياري" class="w-full bg-bgDeep border border-borderMain rounded-lg py-1.5 px-2 font-mono text-xs text-white focus:outline-none focus:border-bull">
+                        </div>
+                    </div>
+
+                    <div class="bg-bgDeep rounded-xl p-2.5 border border-borderMain space-y-1.5 text-[11px] font-mono">
+                        <div class="flex justify-between">
+                            <span class="font-sans text-textSecondary">الهامش المطلوب:</span>
+                            <span id="order-margin-req" class="text-white font-bold">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-sans text-textSecondary">العمولة التقديرية:</span>
+                            <span id="order-fee-est" class="text-textSecondary">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button id="submit-order-btn" type="submit" class="w-full py-2.5 rounded-xl bg-bull hover:bg-bullHover text-bgDeep font-extrabold text-xs shadow-lg transition">
+                        تنفيذ أمر شراء فوري
+                    </button>
+                </form>
+
+                <div class="bg-bgDeep/70 border border-borderMain rounded-xl p-2.5 text-[11px] text-textSecondary">
+                    تنبيه: أزواج USDT تستمد بياناتها الحية من Binance عند توفر الشبكة، بينما تُدار الأصول الأخرى وحسابات التداول محلياً في المتصفح.
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- نافذة المحفظة -->
+    <div id="wallet-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+        <div class="bg-bgPanel border border-borderMain rounded-2xl max-w-md w-full p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-borderMain pb-3">
+                <h3 id="wallet-modal-title" class="font-bold text-white text-sm">إدارة رصيد المحفظة</h3>
+                <button onclick="closeWalletModal()" class="text-textSecondary hover:text-white">✕</button>
+            </div>
+            <form onsubmit="handleWalletTransaction(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="w-mode-deposit" onclick="setWalletMode('deposit')" class="py-2 rounded-lg text-xs font-bold bg-bull text-bgDeep">إيداع رصيد</button>
+                    <button type="button" id="w-mode-withdraw" onclick="setWalletMode('withdraw')" class="py-2 rounded-lg text-xs font-bold bg-bgDeep text-textSecondary border border-borderMain">سحب رصيد</button>
+                </div>
+                <div>
+                    <label class="block text-xs text-textSecondary mb-1">المبلغ (USD)</label>
+                    <input id="wallet-amount" type="number" min="1" step="any" required placeholder="1000" class="w-full bg-bgDeep border border-borderMain rounded-xl py-2 px-3 font-mono text-sm text-white focus:outline-none focus:border-gold">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gold hover:bg-goldHover text-bgDeep font-extrabold text-xs">تأكيد العملية</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة ملف المشترك -->
+    <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+        <div class="bg-bgPanel border border-borderMain rounded-2xl max-w-md w-full p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-borderMain pb-3">
+                <h3 class="font-bold text-white text-sm">بيانات حساب المشترك</h3>
+                <button onclick="closeProfileModal()" class="text-textSecondary hover:text-white">✕</button>
+            </div>
+            <div class="space-y-2 text-xs bg-bgDeep p-3.5 rounded-xl border border-borderMain">
+                <div class="flex justify-between"><span class="text-textSecondary">الاسم:</span><b id="prof-name" class="text-white">-</b></div>
+                <div class="flex justify-between"><span class="text-textSecondary">البريد:</span><b id="prof-email" class="text-white font-mono">-</b></div>
+                <div class="flex justify-between"><span class="text-textSecondary">نوع الحساب:</span><b id="prof-tier" class="text-gold">-</b></div>
+                <div class="flex justify-between"><span class="text-textSecondary">رقم العضوية:</span><b id="prof-id" class="text-white font-mono">-</b></div>
+            </div>
+            <button onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-bear/20 hover:bg-bear/30 text-bear border border-bear/40 font-bold text-xs">
+                تسجيل الخروج
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'altru_hybrid_state_v1';
+        const BINANCE_REST = 'https://api.binance.com/api/v3';
+        const BINANCE_WS   = 'wss://stream.binance.com:9443/ws';
+
+        const TF_MAP = { '1m': '1m', '5m': '5m', '15m': '15m', '1H': '1h', '4H': '4h', '1D': '1d' };
+
+        const INITIAL_ASSETS = [
+            { symbol: 'BTC/USDT', name: 'بيتكوين مقابل الدولار الرقمي', cat: 'CRYPTO', price: 67420.50, prev24h: 65190.00, high24h: 68150.00, low24h: 65110.00, spread: 0.01, decimals: 2, volScale: 120 },
+            { symbol: 'ETH/USDT', name: 'إيثيريوم مقابل الدولار الرقمي', cat: 'CRYPTO', price: 3480.25, prev24h: 3395.00, high24h: 3520.00, low24h: 3360.00, spread: 0.02, decimals: 2, volScale: 450 },
+            { symbol: 'SOL/USDT', name: 'سولانا مقابل الدولار الرقمي', cat: 'CRYPTO', price: 168.40, prev24h: 162.10, high24h: 172.80, low24h: 160.00, spread: 0.03, decimals: 2, volScale: 1200 },
+            { symbol: 'XAU/USD', name: 'الذهب الفوري مقابل الدولار (محاكاة)', cat: 'METALS', price: 2645.80, prev24h: 2628.00, high24h: 2658.40, low24h: 2619.10, spread: 0.02, decimals: 2, volScale: 80 },
+            { symbol: 'XAG/USD', name: 'الفضة الفورية مقابل الدولار (محاكاة)', cat: 'METALS', price: 31.42, prev24h: 31.10, high24h: 31.85, low24h: 30.80, spread: 0.04, decimals: 2, volScale: 500 },
+            { symbol: 'EUR/USD', name: 'اليورو مقابل الدولار (محاكاة)', cat: 'FOREX', price: 1.0845, prev24h: 1.0810, high24h: 1.0872, low24h: 1.0795, spread: 0.01, decimals: 4, volScale: 900 },
+            { symbol: 'GBP/USD', name: 'الجنيه الإسترليني مقابل الدولار (محاكاة)', cat: 'FOREX', price: 1.2680, prev24h: 1.2715, high24h: 1.2740, low24h: 1.2650, spread: 0.02, decimals: 4, volScale: 750 },
+            { symbol: 'AAPL', name: 'سهم شركة أبل (محاكاة)', cat: 'FOREX', price: 228.60, prev24h: 225.40, high24h: 230.10, low24h: 224.80, spread: 0.02, decimals: 2, volScale: 600 }
+        ];
+
+        function createDefaultAccount(balance = 50000) {
+            return {
+                balance,
+                positions: [],
+                orders: [],
+                history: [],
+                transactions: [{ id: 'TX-' + Date.now(), type: 'إيداع افتتاحي', amount: balance, time: new Date().toLocaleTimeString('ar-EG') }]
+            };
+        }
+
+        const state = {
+            user: null,
+            accountMode: 'demo',
+            accounts: { demo: createDefaultAccount(50000), live: createDefaultAccount(10000) },
+            assets: JSON.parse(JSON.stringify(INITIAL_ASSETS)),
+            candles: {},
+            activeSymbol: 'BTC/USDT',
+            timeframe: '15m',
+            chartType: 'candle',
+            indicators: { ma10: true, ma25: true, bb: false },
+            marketCategory: 'ALL',
+            searchQuery: '',
+            favorites: ['BTC/USDT', 'XAU/USD', 'EUR/USD'],
+            bottomTab: 'positions',
+            orderSide: 'BUY',
+            orderType: 'MARKET',
+            walletMode: 'deposit',
+            hoverIndex: null
+        };
+
+        let liveSocket = null;
+        let reconnectTimer = null;
+        let chartRenderQueued = false;
+
+        function toBinanceSymbol(symbol) {
+            if (!symbol.endsWith('/USDT')) return null;
+            return symbol.replace('/', '').toLowerCase();
+        }
+
+        function scheduleChartDraw() {
+            if (chartRenderQueued) return;
+            chartRenderQueued = true;
+            requestAnimationFrame(() => {
+                chartRenderQueued = false;
+                drawChart();
+            });
+        }
+
+        function generateCandlesForAsset(asset, count = 75) {
+            const list = [];
+            let current = asset.price * 0.985;
+            const stepMove = asset.price * 0.0022;
+            for (let i = 0; i < count; i++) {
+                const open = current;
+                const delta = (Math.random() - 0.48) * stepMove * 2.2;
+                const close = Math.max(asset.price * 0.5, open + delta);
+                const wickUp = Math.random() * stepMove * 1.4;
+                const wickDown = Math.random() * stepMove * 1.4;
+                const high = Math.max(open, close) + wickUp;
+                const low = Math.min(open, close) - wickDown;
+                const volume = Math.round((0.4 + Math.random() * 1.6) * asset.volScale);
+                list.push({ t: Date.now() - (count - i) * 60000, o: open, h: high, l: low, c: close, v: volume });
+                current = close;
+            }
+            list[list.length - 1].c = asset.price;
+            list[list.length - 1].h = Math.max(list[list.length - 1].h, asset.price);
+            list[list.length - 1].l = Math.min(list[list.length - 1].l, asset.price);
+            return list;
+        }
+
+        function initAllCandles() {
+            state.assets.forEach(a => {
+                if (!state.candles[a.symbol]) {
+                    state.candles[a.symbol] = generateCandlesForAsset(a, 75);
+                }
+            });
+        }
+
+        async function fetchHistoricalCandles(symbol, tf = state.timeframe, limit = 75) {
+            const pair = toBinanceSymbol(symbol);
+            const asset = getAsset(symbol);
+            if (!pair) {
+                state.candles[symbol] = generateCandlesForAsset(asset, limit);
+                scheduleChartDraw();
+                return;
+            }
+
+            const interval = TF_MAP[tf] || '15m';
+            const url = `${BINANCE_REST}/klines?symbol=${pair.toUpperCase()}&interval=${interval}&limit=${limit}`;
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const raw = await res.json();
+                const parsed = raw.map(k => ({
+                    t: k[0],
+                    o: parseFloat(k[1]),
+                    h: parseFloat(k[2]),
+                    l: parseFloat(k[3]),
+                    c: parseFloat(k[4]),
+                    v: Math.round(parseFloat(k[5]))
+                }));
+                state.candles[symbol] = parsed;
+                if (parsed.length) {
+                    asset.price = parsed[parsed.length - 1].c;
+                }
+                if (state.user) {
+                    updateActiveAssetHeader();
+                    scheduleChartDraw();
+                }
+            } catch (err) {
+                state.candles[symbol] = generateCandlesForAsset(asset, limit);
+                scheduleChartDraw();
+            }
+        }
+
+        async function refresh24hTickers() {
+            const cryptoSymbols = state.assets
+                .map(a => toBinanceSymbol(a.symbol))
+                .filter(Boolean)
+                .map(s => s.toUpperCase());
+
+            if (!cryptoSymbols.length) return;
+
+            try {
+                const param = encodeURIComponent(JSON.stringify(cryptoSymbols));
+                const res = await fetch(`${BINANCE_REST}/ticker/24hr?symbols=${param}`);
+                if (!res.ok) return;
+                const list = await res.json();
+
+                list.forEach(item => {
+                    const sym = item.symbol.replace('USDT', '/USDT');
+                    const asset = state.assets.find(a => a.symbol === sym);
+                    if (!asset) return;
+                    asset.price = parseFloat(item.lastPrice);
+                    asset.prev24h = parseFloat(item.openPrice);
+                    asset.high24h = parseFloat(item.highPrice);
+                    asset.low24h = parseFloat(item.lowPrice);
+                });
+
+                if (state.user) {
+                    renderWatchlist();
+                    renderTickerTape();
+                    updateActiveAssetHeader();
+                    renderAccountMetrics();
+                }
+            } catch (err) {}
+        }
+
+        function connectLiveKlineStream(symbol = state.activeSymbol, tf = state.timeframe) {
+            if (reconnectTimer) {
+                clearTimeout(reconnectTimer);
+                reconnectTimer = null;
+            }
+            if (liveSocket) {
+                liveSocket.onclose = null;
+                liveSocket.close();
+                liveSocket = null;
+            }
+
+            const pair = toBinanceSymbol(symbol);
+            const pingEl = document.getElementById('server-ping');
+            if (!pair) {
+                if (pingEl) pingEl.textContent = 'SIM';
+                return;
+            }
+
+            const interval = TF_MAP[tf] || '15m';
+            liveSocket = new WebSocket(`${BINANCE_WS}/${pair}@kline_${interval}`);
+
+            liveSocket.onopen = () => {
+                if (pingEl) pingEl.textContent = 'LIVE WS';
+            };
+
+            liveSocket.onmessage = event => {
+                try {
+                    const msg = JSON.parse(event.data);
+                    const k = msg.k;
+                    if (!k) return;
+
+                    const asset = getAsset(symbol);
+                    const candle = {
+                        t: k.t,
+                        o: parseFloat(k.o),
+                        h: parseFloat(k.h),
+                        l: parseFloat(k.l),
+                        c: parseFloat(k.c),
+                        v: Math.round(parseFloat(k.v))
+                    };
+
+                    asset.price = candle.c;
+                    if (candle.h > asset.high24h) asset.high24h = candle.h;
+                    if (candle.l < asset.low24h) asset.low24h = candle.l;
+
+                    const series = state.candles[symbol] || [];
+                    const last = series[series.length - 1];
+                    if (!last || candle.t > last.t) {
+                        series.push(candle);
+                        if (series.length > 75) series.shift();
+                        state.candles[symbol] = series;
+                    } else {
+                        series[series.length - 1] = candle;
+                    }
+
+                    evaluatePendingOrdersForAsset(asset);
+
+                    if (state.user) {
+                        updateActiveAssetHeader();
+                        renderAccountMetrics();
+                        renderBottomTab();
+                        scheduleChartDraw();
+                    }
+                } catch (err) {}
+            };
+
+            liveSocket.onerror = () => {
+                if (liveSocket) liveSocket.close();
+            };
+
+            liveSocket.onclose = () => {
+                if (pingEl) pingEl.textContent = 'RETRY';
+                reconnectTimer = setTimeout(() => {
+                    if (toBinanceSymbol(state.activeSymbol)) {
+                        connectLiveKlineStream(state.activeSymbol, state.timeframe);
+                    }
+                }, 3000);
+            };
+        }
+
+        function evaluatePendingOrdersForAsset(asset) {
+            const acc = getCurrentAccount();
+            for (let i = acc.orders.length - 1; i >= 0; i--) {
+                const ord = acc.orders[i];
+                if (ord.symbol !== asset.symbol) continue;
+                const triggered = (ord.side === 'BUY' && asset.price <= ord.limitPrice)
+                    || (ord.side === 'SELL' && asset.price >= ord.limitPrice);
+                if (triggered) {
+                    acc.positions.push({
+                        id: 'POS-' + Date.now().toString().slice(-5),
+                        symbol: ord.symbol,
+                        side: ord.side,
+                        volume: ord.volume,
+                        leverage: ord.leverage,
+                        entryPrice: asset.price,
+                        margin: ord.margin,
+                        sl: ord.sl,
+                        tp: ord.tp,
+                        time: new Date().toLocaleTimeString('ar-EG')
+                    });
+                    acc.orders.splice(i, 1);
+                    saveState();
+                    showToast(`تم تنفيذ الأمر المعلق على ${ord.symbol}`, 'success');
+                }
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    user: state.user,
+                    accountMode: state.accountMode,
+                    accounts: state.accounts,
+                    favorites: state.favorites
+                }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.user) state.user = parsed.user;
+                if (parsed.accountMode) state.accountMode = parsed.accountMode;
+                if (parsed.accounts) state.accounts = parsed.accounts;
+                if (parsed.favorites) state.favorites = parsed.favorites;
+            } catch (e) {}
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const color = type === 'success' ? 'border-bull text-bull' : type === 'error' ? 'border-bear text-bear' : 'border-gold text-gold';
+            el.className = `bg-bgElevated border-r-4 ${color} px-3.5 py-2.5 rounded-xl shadow-xl text-xs font-bold text-white pointer-events-auto transition`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+        }
+
+        function fmtPrice(val, decimals = 2) {
+            return Number(val).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        }
+
+        function fmtMoney(val) {
+            const sign = val < 0 ? '-' : '';
+            return sign + '$' + Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function getAsset(symbol) {
+            return state.assets.find(a => a.symbol === symbol) || state.assets[0];
+        }
+
+        function getCurrentAccount() {
+            return state.accounts[state.accountMode];
+        }
+
+        function switchAuthMode(mode) {
+            const loginTab = document.getElementById('auth-tab-login');
+            const regTab = document.getElementById('auth-tab-register');
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            if (mode === 'login') {
+                loginTab.className = 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-bgElevated text-white shadow transition';
+                regTab.className = 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-textSecondary hover:text-white transition';
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+            } else {
+                regTab.className = 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-bgElevated text-white shadow transition';
+                loginTab.className = 'flex-1 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-textSecondary hover:text-white transition';
+                regForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        async function enterTerminal(user) {
+            state.user = user;
+            saveState();
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('terminal-app').classList.remove('hidden');
+            document.getElementById('terminal-app').classList.add('flex');
+            updateUserHeader();
+            renderAll();
+            resizeCanvas();
+            await fetchHistoricalCandles(state.activeSymbol, state.timeframe);
+            await refresh24hTickers();
+            connectLiveKlineStream(state.activeSymbol, state.timeframe);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            enterTerminal({
+                name: email.split('@')[0] || 'مشترك',
+                email,
+                tier: 'Pro VIP',
+                id: 'ALT-' + Math.floor(1000 + Math.random() * 9000)
+            });
+            showToast('تم الدخول بنجاح', 'success');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const tier = document.getElementById('reg-tier').value;
+            const deposit = Number(document.querySelector('input[name="reg-deposit"]:checked')?.value || 50000);
+            state.accounts.demo = createDefaultAccount(deposit);
+            enterTerminal({
+                name,
+                email,
+                tier,
+                id: 'ALT-' + Math.floor(1000 + Math.random() * 9000)
+            });
+            showToast(`تم إنشاء الحساب برصيد ${fmtMoney(deposit)}`, 'success');
+        }
+
+        function loginAsDemo() {
+            enterTerminal({
+                name: 'مشترك تجريبي',
+                email: 'demo@altru-system.local',
+                tier: 'Pro VIP',
+                id: 'ALT-2026'
+            });
+            showToast('مرحباً بك في المنصة ($50,000)', 'success');
+        }
+
+        function logoutUser() {
+            state.user = null;
+            saveState();
+            closeProfileModal();
+            if (liveSocket) {
+                liveSocket.onclose = null;
+                liveSocket.close();
+                liveSocket = null;
+            }
+            document.getElementById('terminal-app').classList.add('hidden');
+            document.getElementById('terminal-app').classList.remove('flex');
+            document.getElementById('auth-screen').classList.remove('hidden');
+        }
+
+        function updateUserHeader() {
+            if (!state.user) return;
+            document.getElementById('header-user-name').textContent = state.user.name;
+            document.getElementById('header-user-id').textContent = state.user.id;
+            document.getElementById('header-user-avatar').textContent = state.user.name.charAt(0).toUpperCase();
+        }
+
+        function toggleAccountMode() {
+            state.accountMode = state.accountMode === 'demo' ? 'live' : 'demo';
+            const label = document.getElementById('account-mode-label');
+            const dot = document.getElementById('account-mode-dot');
+            if (state.accountMode === 'demo') {
+                label.textContent = 'محفظة تجريبية';
+                label.className = 'text-gold';
+                dot.className = 'w-2 h-2 rounded-full bg-gold';
+            } else {
+                label.textContent = 'محفظة ثانوية';
+                label.className = 'text-bull';
+                dot.className = 'w-2 h-2 rounded-full bg-bull';
+            }
+            saveState();
+            renderAccountMetrics();
+            renderBottomTab();
+            showToast(`تم التبديل إلى ${label.textContent}`);
+        }
+
+        function calcPositionPnL(pos, asset) {
+            const diff = pos.side === 'BUY' ? (asset.price - pos.entryPrice) : (pos.entryPrice - asset.price);
+            return diff * pos.volume;
+        }
+
+        function renderAccountMetrics() {
+            const acc = getCurrentAccount();
+            let floatingPnL = 0, marginUsed = 0;
+
+            acc.positions.forEach(pos => {
+                const asset = getAsset(pos.symbol);
+                floatingPnL += calcPositionPnL(pos, asset);
+                marginUsed += pos.margin;
+            });
+
+            const equity = acc.balance + floatingPnL;
+            const freeMargin = equity - marginUsed;
+            const marginLevel = marginUsed > 0 ? ((equity / marginUsed) * 100).toFixed(1) + '%' : '∞ %';
+
+            document.getElementById('top-balance').textContent = fmtMoney(acc.balance);
+            const eqEl = document.getElementById('top-equity');
+            eqEl.textContent = fmtMoney(equity);
+            eqEl.className = `font-bold text-xs ${equity >= acc.balance ? 'text-bull' : 'text-bear'}`;
+
+            document.getElementById('top-margin-used').textContent = fmtMoney(marginUsed);
+            document.getElementById('top-free-margin').textContent = fmtMoney(freeMargin);
+            document.getElementById('top-margin-level').textContent = marginLevel;
+
+            document.getElementById('badge-pos').textContent = acc.positions.length;
+            document.getElementById('badge-ord').textContent = acc.orders.length;
+            document.getElementById('badge-hist').textContent = acc.history.length;
+        }
+
+        function filterMarkets(cat) {
+            state.marketCategory = cat;
+            document.querySelectorAll('.m-cat-btn').forEach(btn => {
+                btn.className = btn.dataset.cat === cat
+                    ? 'm-cat-btn px-2 py-1 rounded bg-gold text-bgDeep font-bold whitespace-nowrap'
+                    : 'm-cat-btn px-2 py-1 rounded bg-bgDeep text-textSecondary hover:text-white whitespace-nowrap';
+            });
+            renderWatchlist();
+        }
+
+        function toggleFavorite(symbol) {
+            const idx = state.favorites.indexOf(symbol);
+            if (idx >= 0) state.favorites.splice(idx, 1);
+            else state.favorites.push(symbol);
+            saveState();
+            renderWatchlist();
+            updateActiveAssetHeader();
+        }
+
+        async function selectSymbol(symbol) {
+            state.activeSymbol = symbol;
+            state.hoverIndex = null;
+            renderWatchlist();
+            updateActiveAssetHeader();
+            updateOrderSummary();
+            scheduleChartDraw();
+            await fetchHistoricalCandles(symbol, state.timeframe);
+            connectLiveKlineStream(symbol, state.timeframe);
+        }
+
+        function renderWatchlist() {
+            const q = state.searchQuery.trim().toLowerCase();
+            const filtered = state.assets.filter(a => {
+                const matchCat = state.marketCategory === 'ALL'
+                    || (state.marketCategory === 'FAV' && state.favorites.includes(a.symbol))
+                    || a.cat === state.marketCategory;
+                const matchSearch = !q || a.symbol.toLowerCase().includes(q) || a.name.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('watchlist-container').innerHTML = filtered.map(a => {
+                const chg = ((a.price - a.prev24h) / a.prev24h) * 100;
+                const isUp = chg >= 0;
+                const activeCls = a.symbol === state.activeSymbol ? 'bg-bgElevated border-r-2 border-r-gold' : 'hover:bg-bgHover';
+                return `
+                    <div onclick="selectSymbol('${a.symbol}')" class="grid grid-cols-12 items-center px-2.5 py-2 cursor-pointer transition ${activeCls}">
+                        <div class="col-span-5">
+                            <div class="font-mono font-bold text-xs text-white">${a.symbol}</div>
+                            <div class="text-[10px] text-textSecondary truncate">${a.name}</div>
+                        </div>
+                        <div class="col-span-4 text-left font-mono text-xs font-semibold ${isUp ? 'text-bull' : 'text-bear'} tabular-nums">
+                            ${fmtPrice(a.price, a.decimals)}
+                        </div>
+                        <div class="col-span-3 text-left font-mono text-[11px] ${isUp ? 'text-bull' : 'text-bear'} tabular-nums">
+                            ${isUp ? '+' : ''}${chg.toFixed(2)}%
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTickerTape() {
+            const items = [...state.assets, ...state.assets];
+            document.getElementById('ticker-tape').innerHTML = items.map(a => {
+                const chg = ((a.price - a.prev24h) / a.prev24h) * 100;
+                const isUp = chg >= 0;
+                return `
+                    <span onclick="selectSymbol('${a.symbol}')" class="inline-flex items-center gap-1.5 cursor-pointer hover:text-white">
+                        <b class="text-white">${a.symbol}</b>
+                        <span class="${isUp ? 'text-bull' : 'text-bear'}">${fmtPrice(a.price, a.decimals)}</span>
+                        <span class="${isUp ? 'text-bull' : 'text-bear'}">(${isUp ? '+' : ''}${chg.toFixed(2)}%)</span>
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function updateActiveAssetHeader() {
+            const a = getAsset(state.activeSymbol);
+            const chg = ((a.price - a.prev24h) / a.prev24h) * 100;
+            const isUp = chg >= 0;
+            const catNames = { CRYPTO: 'عملات رقمية', METALS: 'ذهب ومعادن', FOREX: 'فوركس وأسهم' };
+            const isLive = Boolean(toBinanceSymbol(a.symbol));
+
+            document.getElementById('asset-symbol').textContent = a.symbol;
+            document.getElementById('asset-category-badge').textContent = catNames[a.cat] || a.cat;
+            document.getElementById('asset-fullname').textContent = a.name;
+            document.getElementById('order-symbol-label').textContent = a.symbol;
+
+            const feedBadge = document.getElementById('asset-feed-badge');
+            feedBadge.textContent = isLive ? 'LIVE WS' : 'SIMULATED';
+            feedBadge.className = isLive
+                ? 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-bull/15 text-bull'
+                : 'text-[10px] font-mono px-1.5 py-0.5 rounded bg-gold/15 text-gold';
+
+            const priceEl = document.getElementById('asset-live-price');
+            priceEl.textContent = fmtPrice(a.price, a.decimals);
+            priceEl.className = `font-extrabold text-sm sm:text-base ${isUp ? 'text-bull' : 'text-bear'}`;
+
+            const chgEl = document.getElementById('asset-change');
+            chgEl.textContent = `${isUp ? '+' : ''}${chg.toFixed(2)}%`;
+            chgEl.className = `font-bold text-xs ${isUp ? 'text-bull' : 'text-bear'}`;
+
+            document.getElementById('asset-high').textContent = fmtPrice(a.high24h, a.decimals);
+            document.getElementById('asset-low').textContent = fmtPrice(a.low24h, a.decimals);
+            document.getElementById('asset-spread').textContent = a.spread.toFixed(2) + '%';
+
+            const favBtn = document.getElementById('fav-active-btn');
+            favBtn.className = `text-base hover:scale-110 transition ${state.favorites.includes(a.symbol) ? 'text-gold' : 'text-textSecondary'}`;
+        }
+
+        async function setTimeframe(tf) {
+            state.timeframe = tf;
+            document.querySelectorAll('.tf-btn').forEach(b => {
+                b.className = b.dataset.tf === tf
+                    ? 'tf-btn px-2 py-0.5 rounded text-[11px] font-mono bg-gold text-bgDeep font-bold'
+                    : 'tf-btn px-2 py-0.5 rounded text-[11px] font-mono text-textSecondary hover:text-white';
+            });
+            await fetchHistoricalCandles(state.activeSymbol, tf);
+            connectLiveKlineStream(state.activeSymbol, tf);
+        }
+
+        function setChartType(type) {
+            state.chartType = type;
+            document.getElementById('chart-type-candle').className = type === 'candle'
+                ? 'px-2 py-1 rounded bg-bgElevated text-white border border-borderMain'
+                : 'px-2 py-1 rounded bg-bgDeep text-textSecondary border border-borderMain';
+            document.getElementById('chart-type-line').className = type === 'line'
+                ? 'px-2 py-1 rounded bg-bgElevated text-white border border-borderMain'
+                : 'px-2 py-1 rounded bg-bgDeep text-textSecondary border border-borderMain';
+            scheduleChartDraw();
+        }
+
+        function toggleIndicator(key) {
+            state.indicators[key] = !state.indicators[key];
+            const el = document.getElementById('ind-' + key);
+            const activeMap = {
+                ma10: 'px-2 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono',
+                ma25: 'px-2 py-1 rounded bg-blue-500/20 text-blue-400 border border-blue-500/40 font-mono',
+                bb: 'px-2 py-1 rounded bg-purple-500/20 text-purple-400 border border-purple-500/40 font-mono'
+            };
+            el.className = state.indicators[key]
+                ? activeMap[key]
+                : 'px-2 py-1 rounded bg-bgDeep text-textSecondary border border-borderMain font-mono';
+            scheduleChartDraw();
+        }
+
+        function calcSMA(data, period) {
+            return data.map((_, idx) => {
+                if (idx + 1 < period) return null;
+                let sum = 0;
+                for (let j = idx - period + 1; j <= idx; j++) sum += data[j].c;
+                return sum / period;
+            });
+        }
+
+        function updateOHLCBar(candle) {
+            const a = getAsset(state.activeSymbol);
+            if (!candle) return;
+            document.getElementById('ohlc-o').textContent = fmtPrice(candle.o, a.decimals);
+            document.getElementById('ohlc-h').textContent = fmtPrice(candle.h, a.decimals);
+            document.getElementById('ohlc-l').textContent = fmtPrice(candle.l, a.decimals);
+            document.getElementById('ohlc-c').textContent = fmtPrice(candle.c, a.decimals);
+            document.getElementById('ohlc-v').textContent = candle.v.toLocaleString();
+        }
+
+        function resizeCanvas() {
+            const canvas = document.getElementById('trading-canvas');
+            const wrapper = document.getElementById('chart-wrapper');
+            if (!canvas || !wrapper) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = wrapper.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawChart();
+        }
+
+        function drawChart() {
+            const canvas = document.getElementById('trading-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
+            const series = state.candles[state.activeSymbol] || [];
+            if (!series.length) return;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const padRight = 68;
+            const padTop = 16;
+            const padBottom = 24;
+            const plotW = Math.max(50, w - padRight);
+            const plotH = Math.max(50, h - padTop - padBottom);
+
+            let minP = Infinity, maxP = -Infinity;
+            series.forEach(c => {
+                if (c.l < minP) minP = c.l;
+                if (c.h > maxP) maxP = c.h;
+            });
+            const margin = (maxP - minP) * 0.08 || 1;
+            minP -= margin;
+            maxP += margin;
+
+            const priceToY = p => padTop + plotH - ((p - minP) / (maxP - minP)) * plotH;
+
+            ctx.strokeStyle = '#151c29';
+            ctx.lineWidth = 1;
+            ctx.font = '10px "IBM Plex Mono", monospace';
+            ctx.fillStyle = '#8492a6';
+            ctx.textAlign = 'left';
+
+            const asset = getAsset(state.activeSymbol);
+            for (let i = 0; i <= 5; i++) {
+                const ratio = i / 5;
+                const y = padTop + plotH * ratio;
+                const pVal = maxP - (maxP - minP) * ratio;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(plotW, y);
+                ctx.stroke();
+                ctx.fillText(fmtPrice(pVal, asset.decimals), plotW + 6, y + 3);
+            }
+
+            const stepX = plotW / series.length;
+            const candleW = Math.max(2, stepX * 0.62);
+
+            if (state.chartType === 'candle') {
+                series.forEach((c, idx) => {
+                    const xCenter = idx * stepX + stepX / 2;
+                    const isBull = c.c >= c.o;
+                    const color = isBull ? '#10b981' : '#ef4444';
+
+                    ctx.strokeStyle = color;
+                    ctx.beginPath();
+                    ctx.moveTo(xCenter, priceToY(c.h));
+                    ctx.lineTo(xCenter, priceToY(c.l));
+                    ctx.stroke();
+
+                    const yOpen = priceToY(c.o);
+                    const yClose = priceToY(c.c);
+                    ctx.fillStyle = color;
+                    ctx.fillRect(xCenter - candleW / 2, Math.min(yOpen, yClose), candleW, Math.max(1.5, Math.abs(yClose - yOpen)));
+                });
+            } else {
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                series.forEach((c, idx) => {
+                    const xCenter = idx * stepX + stepX / 2;
+                    const y = priceToY(c.c);
+                    if (idx === 0) ctx.moveTo(xCenter, y);
+                    else ctx.lineTo(xCenter, y);
+                });
+                ctx.stroke();
+            }
+
+            if (state.indicators.ma10) {
+                const ma10 = calcSMA(series, 10);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                let started = false;
+                ma10.forEach((val, idx) => {
+                    if (val === null) return;
+                    const x = idx * stepX + stepX / 2;
+                    const y = priceToY(val);
+                    if (!started) { ctx.moveTo(x, y); started = true; }
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            }
+
+            if (state.indicators.ma25) {
+                const ma25 = calcSMA(series, 25);
+                ctx.strokeStyle = '#60a5fa';
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                let started = false;
+                ma25.forEach((val, idx) => {
+                    if (val === null) return;
+                    const x = idx * stepX + stepX / 2;
+                    const y = priceToY(val);
+                    if (!started) { ctx.moveTo(x, y); started = true; }
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+            }
+
+            const lastY = priceToY(asset.price);
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.moveTo(0, lastY);
+            ctx.lineTo(plotW, lastY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(plotW + 2, lastY - 9, padRight - 4, 18);
+            ctx.fillStyle = '#070a0f';
+            ctx.font = 'bold 10px "IBM Plex Mono", monospace';
+            ctx.fillText(fmtPrice(asset.price, asset.decimals), plotW + 5, lastY + 3);
+
+            if (state.hoverIndex !== null && series[state.hoverIndex]) {
+                const hx = state.hoverIndex * stepX + stepX / 2;
+                ctx.strokeStyle = 'rgba(241, 245, 249, 0.35)';
+                ctx.beginPath();
+                ctx.moveTo(hx, padTop);
+                ctx.lineTo(hx, padTop + plotH);
+                ctx.stroke();
+                updateOHLCBar(series[state.hoverIndex]);
+            } else {
+                updateOHLCBar(series[series.length - 1]);
+            }
+        }
+
+        function setOrderSide(side) {
+            state.orderSide = side;
+            const buyBtn = document.getElementById('side-buy-btn');
+            const sellBtn = document.getElementById('side-sell-btn');
+            const submitBtn = document.getElementById('submit-order-btn');
+
+            if (side === 'BUY') {
+                buyBtn.className = 'py-2 rounded-lg font-extrabold text-xs bg-bull text-bgDeep transition';
+                sellBtn.className = 'py-2 rounded-lg font-extrabold text-xs text-textSecondary hover:text-white transition';
+                submitBtn.className = 'w-full py-2.5 rounded-xl bg-bull hover:bg-bullHover text-bgDeep font-extrabold text-xs shadow-lg transition';
+                submitBtn.textContent = state.orderType === 'MARKET' ? 'تنفيذ أمر شراء فوري' : 'وضع أمر شراء معلق';
+            } else {
+                sellBtn.className = 'py-2 rounded-lg font-extrabold text-xs bg-bear text-white transition';
+                buyBtn.className = 'py-2 rounded-lg font-extrabold text-xs text-textSecondary hover:text-white transition';
+                submitBtn.className = 'w-full py-2.5 rounded-xl bg-bear hover:bg-bearHover text-white font-extrabold text-xs shadow-lg transition';
+                submitBtn.textContent = state.orderType === 'MARKET' ? 'تنفيذ أمر بيع فوري' : 'وضع أمر بيع معلق';
+            }
+            updateOrderSummary();
+        }
+
+        function setOrderType(type) {
+            state.orderType = type;
+            document.getElementById('type-market-btn').className = type === 'MARKET'
+                ? 'py-1.5 rounded-lg bg-bgElevated text-white border border-gold/50 font-bold'
+                : 'py-1.5 rounded-lg bg-bgDeep text-textSecondary border border-borderMain';
+            document.getElementById('type-limit-btn').className = type === 'LIMIT'
+                ? 'py-1.5 rounded-lg bg-bgElevated text-white border border-gold/50 font-bold'
+                : 'py-1.5 rounded-lg bg-bgDeep text-textSecondary border border-borderMain';
+            document.getElementById('limit-price-box').classList.toggle('hidden', type !== 'LIMIT');
+            setOrderSide(state.orderSide);
+        }
+
+        function setVolumePreset(val) {
+            document.getElementById('order-volume').value = val.toFixed(2);
+            updateOrderSummary();
+        }
+
+        function updateOrderSummary() {
+            const asset = getAsset(state.activeSymbol);
+            const vol = Math.max(0.01, Number(document.getElementById('order-volume').value) || 0.01);
+            const lev = Math.max(1, Number(document.getElementById('order-leverage').value) || 1);
+            document.getElementById('leverage-value').textContent = lev + 'x';
+
+            const price = state.orderType === 'LIMIT' && Number(document.getElementById('order-limit-price').value) > 0
+                ? Number(document.getElementById('order-limit-price').value)
+                : asset.price;
+
+            const notional = vol * price;
+            const marginReq = notional / lev;
+            const feeEst = notional * 0.0005;
+
+            document.getElementById('order-notional').textContent = '~' + fmtMoney(notional);
+            document.getElementById('order-margin-req').textContent = fmtMoney(marginReq);
+            document.getElementById('order-fee-est').textContent = fmtMoney(feeEst);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const asset = getAsset(state.activeSymbol);
+            const acc = getCurrentAccount();
+            const vol = Number(document.getElementById('order-volume').value);
+            const lev = Number(document.getElementById('order-leverage').value);
+            const sl = Number(document.getElementById('order-sl').value) || null;
+            const tp = Number(document.getElementById('order-tp').value) || null;
+
+            if (!vol || vol <= 0) return showToast('أدخل حجماً صحيحاً للصفقة', 'error');
+
+            const execPrice = state.orderType === 'LIMIT'
+                ? Number(document.getElementById('order-limit-price').value)
+                : asset.price;
+
+            if (!execPrice || execPrice <= 0) return showToast('أدخل سعر تنفيذ صحيح', 'error');
+
+            const marginReq = (vol * execPrice) / lev;
+            const fee = (vol * execPrice) * 0.0005;
+
+            let floatingPnL = 0, usedMargin = 0;
+            acc.positions.forEach(p => {
+                floatingPnL += calcPositionPnL(p, getAsset(p.symbol));
+                usedMargin += p.margin;
+            });
+            const freeMargin = (acc.balance + floatingPnL) - usedMargin;
+
+            if (marginReq + fee > freeMargin) {
+                return showToast('الهامش المتاح غير كافٍ', 'error');
+            }
+
+            if (state.orderType === 'LIMIT') {
+                acc.orders.push({
+                    id: 'ORD-' + Date.now().toString().slice(-5),
+                    symbol: asset.symbol,
+                    side: state.orderSide,
+                    volume: vol,
+                    leverage: lev,
+                    limitPrice: execPrice,
+                    margin: marginReq,
+                    sl, tp,
+                    time: new Date().toLocaleTimeString('ar-EG')
+                });
+                saveState();
+                renderAccountMetrics();
+                renderBottomTab();
+                showToast(`تم تسجيل أمر معلق ${state.orderSide} على ${asset.symbol}`, 'success');
+                return;
+            }
+
+            acc.balance -= fee;
+            acc.positions.push({
+                id: 'POS-' + Date.now().toString().slice(-5),
+                symbol: asset.symbol,
+                side: state.orderSide,
+                volume: vol,
+                leverage: lev,
+                entryPrice: execPrice,
+                margin: marginReq,
+                sl, tp,
+                time: new Date().toLocaleTimeString('ar-EG')
+            });
+
+            saveState();
+            renderAccountMetrics();
+            renderBottomTab();
+            showToast(`تم فتح صفقة ${state.orderSide === 'BUY' ? 'شراء' : 'بيع'} على ${asset.symbol}`, 'success');
+        }
+
+        function closePosition(posId) {
+            const acc = getCurrentAccount();
+            const idx = acc.positions.findIndex(p => p.id === posId);
+            if (idx < 0) return;
+            const pos = acc.positions[idx];
+            const asset = getAsset(pos.symbol);
+            const pnl = calcPositionPnL(pos, asset);
+
+            acc.balance += pnl;
+            acc.history.unshift({
+                id: pos.id,
+                symbol: pos.symbol,
+                side: pos.side,
+                volume: pos.volume,
+                entryPrice: pos.entryPrice,
+                exitPrice: asset.price,
+                pnl,
+                time: new Date().toLocaleTimeString('ar-EG')
+            });
+            acc.positions.splice(idx, 1);
+
+            saveState();
+            renderAccountMetrics();
+            renderBottomTab();
+            showToast(`تم إغلاق الصفقة (${pnl >= 0 ? '+' : ''}${fmtMoney(pnl)})`, pnl >= 0 ? 'success' : 'info');
+        }
+
+        function cancelPendingOrder(orderId) {
+            const acc = getCurrentAccount();
+            acc.orders = acc.orders.filter(o => o.id !== orderId);
+            saveState();
+            renderAccountMetrics();
+            renderBottomTab();
+            showToast('تم إلغاء الأمر المعلق');
+        }
+
+        function switchBottomTab(tab) {
+            state.bottomTab = tab;
+            document.querySelectorAll('.b-tab').forEach(btn => {
+                btn.className = btn.dataset.tab === tab
+                    ? 'b-tab pb-2 text-xs font-bold border-b-2 border-gold text-white whitespace-nowrap'
+                    : 'b-tab pb-2 text-xs font-semibold border-b-2 border-transparent text-textSecondary hover:text-white whitespace-nowrap';
+            });
+            renderBottomTab();
+        }
+
+        function renderBottomTab() {
+            const acc = getCurrentAccount();
+            const box = document.getElementById('bottom-tab-content');
+            if (!box) return;
+
+            if (state.bottomTab === 'positions') {
+                if (!acc.positions.length) {
+                    box.innerHTML = '<div class="text-center text-textSecondary py-8">لا توجد صفقات مفتوحة حالياً.</div>';
+                    return;
+                }
+                box.innerHTML = `
+                    <table class="w-full text-right font-mono tabular-nums">
+                        <thead class="text-[11px] text-textSecondary border-b border-borderMain">
+                            <tr>
+                                <th class="py-1.5">الأصل</th>
+                                <th class="py-1.5">الاتجاه</th>
+                                <th class="py-1.5">الحجم</th>
+                                <th class="py-1.5">الدخول</th>
+                                <th class="py-1.5">الحالي</th>
+                                <th class="py-1.5">الربح/الخسارة</th>
+                                <th class="py-1.5 text-left">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-borderMain/50">
+                            ${acc.positions.map(p => {
+                                const a = getAsset(p.symbol);
+                                const pnl = calcPositionPnL(p, a);
+                                return `
+                                    <tr>
+                                        <td class="py-2 font-bold text-white">${p.symbol}</td>
+                                        <td class="py-2 ${p.side === 'BUY' ? 'text-bull' : 'text-bear'} font-bold">${p.side}</td>
+                                        <td class="py-2">${p.volume.toFixed(2)}</td>
+                                        <td class="py-2">${fmtPrice(p.entryPrice, a.decimals)}</td>
+                                        <td class="py-2">${fmtPrice(a.price, a.decimals)}</td>
+                                        <td class="py-2 font-bold ${pnl >= 0 ? 'text-bull' : 'text-bear'}">${fmtMoney(pnl)}</td>
+                                        <td class="py-2 text-left">
+                                            <button onclick="closePosition('${p.id}')" class="px-2.5 py-1 rounded bg-bgElevated hover:bg-bear hover:text-white border border-borderMain text-[11px] font-sans transition">إغلاق</button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (state.bottomTab === 'orders') {
+                if (!acc.orders.length) {
+                    box.innerHTML = '<div class="text-center text-textSecondary py-8">لا توجد أوامر معلقة حالياً.</div>';
+                    return;
+                }
+                box.innerHTML = `
+                    <table class="w-full text-right font-mono tabular-nums">
+                        <thead class="text-[11px] text-textSecondary border-b border-borderMain">
+                            <tr>
+                                <th class="py-1.5">الأصل</th>
+                                <th class="py-1.5">النوع</th>
+                                <th class="py-1.5">الحجم</th>
+                                <th class="py-1.5">السعر المطلوب</th>
+                                <th class="py-1.5 text-left">إلغاء</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-borderMain/50">
+                            ${acc.orders.map(o => `
+                                <tr>
+                                    <td class="py-2 font-bold text-white">${o.symbol}</td>
+                                    <td class="py-2 ${o.side === 'BUY' ? 'text-bull' : 'text-bear'}">${o.side} Limit</td>
+                                    <td class="py-2">${o.volume.toFixed(2)}</td>
+                                    <td class="py-2">${fmtPrice(o.limitPrice, getAsset(o.symbol).decimals)}</td>
+                                    <td class="py-2 text-left">
+                                        <button onclick="cancelPendingOrder('${o.id}')" class="px-2 py-1 rounded bg-bear/20 text-bear text-[11px] font-sans">إلغاء</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (state.bottomTab === 'history') {
+                if (!acc.history.length) {
+                    box.innerHTML = '<div class="text-center text-textSecondary py-8">لم يتم إغلاق أي صفقات بعد.</div>';
+                    return;
+                }
+                box.innerHTML = `
+                    <table class="w-full text-right font-mono tabular-nums">
+                        <thead class="text-[11px] text-textSecondary border-b border-borderMain">
+                            <tr>
+                                <th class="py-1.5">الأصل</th>
+                                <th class="py-1.5">الاتجاه</th>
+                                <th class="py-1.5">الحجم</th>
+                                <th class="py-1.5">الدخول</th>
+                                <th class="py-1.5">الإغلاق</th>
+                                <th class="py-1.5">النتيجة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-borderMain/50">
+                            ${acc.history.map(h => `
+                                <tr>
+                                    <td class="py-2 font-bold text-white">${h.symbol}</td>
+                                    <td class="py-2 ${h.side === 'BUY' ? 'text-bull' : 'text-bear'}">${h.side}</td>
+                                    <td class="py-2">${h.volume.toFixed(2)}</td>
+                                    <td class="py-2">${fmtPrice(h.entryPrice, getAsset(h.symbol).decimals)}</td>
+                                    <td class="py-2">${fmtPrice(h.exitPrice, getAsset(h.symbol).decimals)}</td>
+                                    <td class="py-2 font-bold ${h.pnl >= 0 ? 'text-bull' : 'text-bear'}">${fmtMoney(h.pnl)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } else if (state.bottomTab === 'wallet') {
+                box.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="font-bold text-white">سجل معاملات المحفظة</div>
+                        <button onclick="openWalletModal('deposit')" class="px-3 py-1 rounded-lg bg-bull text-bgDeep font-bold text-[11px]">+ إيداع / سحب</button>
+                    </div>
+                    <div class="space-y-1.5 font-mono text-[11px]">
+                        ${acc.transactions.map(t => `
+                            <div class="flex justify-between bg-bgDeep px-3 py-2 rounded-lg border border-borderMain/60">
+                                <span class="font-sans text-white">${t.type}</span>
+                                <span class="text-gold">${fmtMoney(t.amount)}</span>
+                                <span class="text-textSecondary">${t.time}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                const totalTrades = acc.history.length;
+                const wins = acc.history.filter(x => x.pnl > 0).length;
+                const winRate = totalTrades > 0 ? ((wins / totalTrades) * 100).toFixed(1) + '%' : '0%';
+                const netPnL = acc.history.reduce((s, x) => s + x.pnl, 0);
+                box.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
+                        <div class="bg-bgDeep p-3 rounded-xl border border-borderMain">
+                            <div class="text-[10px] font-sans text-textSecondary">إجمالي الصفقات المغلقة</div>
+                            <div class="text-base font-bold text-white mt-1">${totalTrades}</div>
+                        </div>
+                        <div class="bg-bgDeep p-3 rounded-xl border border-borderMain">
+                            <div class="text-[10px] font-sans text-textSecondary">نسبة الصفقات الرابحة</div>
+                            <div class="text-base font-bold text-gold mt-1">${winRate}</div>
+                        </div>
+                        <div class="bg-bgDeep p-3 rounded-xl border border-borderMain">
+                            <div class="text-[10px] font-sans text-textSecondary">صافي الربح/الخسارة المحقق</div>
+                            <div class="text-base font-bold ${netPnL >= 0 ? 'text-bull' : 'text-bear'} mt-1">${fmtMoney(netPnL)}</div>
+                        </div>
+                        <div class="bg-bgDeep p-3 rounded-xl border border-borderMain">
+                            <div class="text-[10px] font-sans text-textSecondary">الرصيد الحالي</div>
+                            <div class="text-base font-bold text-white mt-1">${fmtMoney(acc.balance)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function openWalletModal(mode = 'deposit') {
+            setWalletMode(mode);
+            document.getElementById('wallet-modal').classList.remove('hidden');
+        }
+
+        function closeWalletModal() {
+            document.getElementById('wallet-modal').classList.add('hidden');
+        }
+
+        function setWalletMode(mode) {
+            state.walletMode = mode;
+            const dBtn = document.getElementById('w-mode-deposit');
+            const wBtn = document.getElementById('w-mode-withdraw');
+            if (mode === 'deposit') {
+                dBtn.className = 'py-2 rounded-lg text-xs font-bold bg-bull text-bgDeep';
+                wBtn.className = 'py-2 rounded-lg text-xs font-bold bg-bgDeep text-textSecondary border border-borderMain';
+            } else {
+                wBtn.className = 'py-2 rounded-lg text-xs font-bold bg-bear text-white';
+                dBtn.className = 'py-2 rounded-lg text-xs font-bold bg-bgDeep text-textSecondary border border-borderMain';
+            }
+        }
+
+        function handleWalletTransaction(e) {
+            e.preventDefault();
+            const amount = Number(document.getElementById('wallet-amount').value);
+            if (!amount || amount <= 0) return;
+            const acc = getCurrentAccount();
+
+            if (state.walletMode === 'withdraw' && amount > acc.balance) {
+                return showToast('الرصيد المتاح للسحب غير كافٍ', 'error');
+            }
+
+            const signedAmount = state.walletMode === 'deposit' ? amount : -amount;
+            acc.balance += signedAmount;
+            acc.transactions.unshift({
+                id: 'TX-' + Date.now().toString().slice(-5),
+                type: state.walletMode === 'deposit' ? 'إيداع' : 'سحب',
+                amount: signedAmount,
+                time: new Date().toLocaleTimeString('ar-EG')
+            });
+
+            document.getElementById('wallet-amount').value = '';
+            saveState();
+            closeWalletModal();
+            renderAccountMetrics();
+            renderBottomTab();
+            showToast('تم تحديث رصيد المحفظة بنجاح', 'success');
+        }
+
+        function openProfileModal() {
+            if (!state.user) return;
+            document.getElementById('prof-name').textContent = state.user.name;
+            document.getElementById('prof-email').textContent = state.user.email;
+            document.getElementById('prof-tier').textContent = state.user.tier;
+            document.getElementById('prof-id').textContent = state.user.id;
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        // محاكاة للأصول غير المرتبطة ببث WebSocket المباشر فقط
+        function tickSimulatedAssets() {
+            state.assets.forEach(a => {
+                if (toBinanceSymbol(a.symbol)) return;
+                const move = (Math.random() - 0.495) * (a.price * 0.0012);
+                a.price = Math.max(0.0001, a.price + move);
+                if (a.price > a.high24h) a.high24h = a.price;
+                if (a.price < a.low24h) a.low24h = a.price;
+
+                const series = state.candles[a.symbol];
+                if (series && series.length) {
+                    const last = series[series.length - 1];
+                    last.c = a.price;
+                    last.h = Math.max(last.h, a.price);
+                    last.l = Math.min(last.l, a.price);
+                    last.v += Math.round(Math.random() * a.volScale * 0.12);
+                }
+                evaluatePendingOrdersForAsset(a);
+            });
+
+            if (state.user) {
+                renderWatchlist();
+                renderTickerTape();
+                updateActiveAssetHeader();
+                updateOrderSummary();
+                renderAccountMetrics();
+                renderBottomTab();
+                scheduleChartDraw();
+            }
+        }
+
+        function renderAll() {
+            renderWatchlist();
+            renderTickerTape();
+            updateActiveAssetHeader();
+            updateOrderSummary();
+            renderAccountMetrics();
+            renderBottomTab();
+            drawChart();
+        }
+
+        document.getElementById('market-search').addEventListener('input', e => {
+            state.searchQuery = e.target.value;
+            renderWatchlist();
+        });
+
+        const canvasEl = document.getElementById('trading-canvas');
+        canvasEl.addEventListener('mousemove', e => {
+            const rect = canvasEl.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const plotW = Math.max(50, canvasEl.clientWidth - 68);
+            const series = state.candles[state.activeSymbol] || [];
+            if (!series.length) return;
+            const idx = Math.floor((x / plotW) * series.length);
+            state.hoverIndex = idx >= 0 && idx < series.length ? idx : null;
+            scheduleChartDraw();
+        });
+        canvasEl.addEventListener('mouseleave', () => {
+            state.hoverIndex = null;
+            scheduleChartDraw();
+        });
+        window.addEventListener('resize', resizeCanvas);
+
+        initAllCandles();
+        loadState();
+        if (state.user) {
+            enterTerminal(state.user);
+        }
+        setInterval(tickSimulatedAssets, 1500);
+        setInterval(() => {
+            if (state.user) refresh24hTickers();
+        }, 12000);
+    </script>
+</body>
+</html>
